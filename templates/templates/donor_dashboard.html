@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Donor dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-head"><div><div class="eyebrow">DONOR WORKSPACE</div><h1>Your generosity,<br><em>in motion.</em></h1><p>Manage your food listings and respond to donation requests.</p></div><a class="btn primary" href="{{ url_for('new_food') }}">＋ List surplus food</a></section>
+<section class="dashboard-insights">
+  <div class="insight-card"><span>Your food listings</span><b>{{ donor_stats.listings }}</b><small>Shared with the community</small></div>
+  <div class="insight-card"><span>Open listings</span><b>{{ donor_stats.available }}</b><small>Visible to NGOs / volunteers</small></div>
+  <div class="insight-card"><span>Pending requests</span><b>{{ donor_stats.pending }}</b><small>Need your response</small></div>
+  <div class="insight-card"><span>Completed</span><b>{{ donor_stats.completed }}</b><small>Donations successfully shared</small></div>
+</section>
+<div class="dashboard-grid">
+<section class="panel wide"><div class="panel-heading"><div><div class="eyebrow">YOUR DONATIONS</div><h2>Food listings</h2></div><span class="count-pill">{{ listings|length }} total</span></div>
+{% if listings %}<div class="table-wrap"><table><thead><tr><th>Food</th><th>Quantity</th><th>Expiry</th><th>Status</th></tr></thead><tbody>{% for f in listings %}<tr><td><b>{{ f['food_type'] }}</b><small>{{ f['location'] }}</small></td><td>{{ f['quantity'] }} {{ f['unit'] }}</td><td>{{ f['expiry_time'].replace('T',' ') }}</td><td><span class="status {{ f['status']|lower }}">{{ f['status'] }}</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state">You haven't listed any food yet. Share your first surplus donation.</div>{% endif %}</section>
+<section class="panel"><div class="panel-heading"><div><div class="eyebrow">INCOMING</div><h2>Requests</h2></div><span class="count-pill">{{ requests|length }}</span></div>
+{% if requests %}<div class="request-list">{% for r in requests %}<article class="request-item"><div class="request-title"><b>{{ r['food_type'] }}</b><span class="status {{ r['status']|lower }}">{{ r['status'] }}</span></div><p>{{ r['ngo_name'] }} · {{ r['quantity'] }} {{ r['unit'] }}</p><a class="text-link" href="{{ url_for('messages', other_id=r['ngo_id']) }}">Message NGO ↗</a>
+{% if r['status']=='Requested' %}<div class="inline-actions"><form method="post" action="{{ url_for('decide_request', request_id=r['id'], decision='accept') }}"><button class="mini-btn accept">Accept</button></form><form method="post" action="{{ url_for('decide_request', request_id=r['id'], decision='reject') }}"><button class="mini-btn reject">Reject</button></form></div>
+{% elif r['status']=='Accepted' %}<form method="post" action="{{ url_for('mark_collected', request_id=r['id']) }}"><input class="compact-input" name="notes" placeholder="Collection note (optional)"><button class="mini-btn accept">Mark collected</button></form>
+{% elif r['status']=='Collected' %}<form method="post" action="{{ url_for('complete_request', request_id=r['id']) }}"><button class="mini-btn accept">Mark completed</button></form>{% endif %}
+</article>{% endfor %}</div>{% else %}<div class="empty-state small-empty">No requests yet.</div>{% endif %}</section></div>
+<section class="chart-grid">
+  <article class="panel chart-card"><div class="panel-heading"><div><div class="eyebrow">YOUR IMPACT</div><h2>Donation status</h2></div></div><canvas id="donorStatus" height="210"></canvas></article>
+  <article class="panel chart-card"><div class="panel-heading"><div><div class="eyebrow">COMMUNITY ACTIVITY</div><h2>At a glance</h2></div></div><div class="big-chart-stat"><b>{{ donor_stats.listings }}</b><span>food listings shared</span></div><div class="big-chart-stat"><b>{{ donor_stats.completed }}</b><span>successful donations completed</span></div><p class="chart-footnote">Every completed donation helps redirect surplus food to the community.</p></article>
+</section>
+<script>const donorChart={{ chart_data|tojson }};if(window.Chart){new Chart(document.getElementById('donorStatus'),{type:'bar',data:{labels:donorChart.labels,datasets:[{label:'Items',data:donorChart.values,backgroundColor:['#5d9c78','#e8b44c','#5e91b5','#198754','#bd7777'],borderRadius:8}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});}</script>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Community directory{% endblock %}
+{% block content %}
+<section class="dashboard-head"><div><div class="eyebrow">FOODSave NETWORK</div><h1>Meet your<br><em>community.</em></h1><p>{% if g.user['role']=='admin' %}Browse all registered donors and community partners.{% elif g.user['role']=='donor' %}Find NGOs and volunteers who can help distribute your surplus food.{% else %}Connect with donors who may have food available to share.{% endif %}</p></div><span class="admin-chip">{{ people|length }} members</span></section>
+<section class="directory-grid">
+{% for person in people %}<article class="person-card"><div class="person-avatar {{ person['role'] }}">{{ person['name'][:1]|upper }}</div><div class="person-role">{{ 'FOOD DONOR' if person['role']=='donor' else 'NGO / VOLUNTEER' }}</div><h3>{{ person['name'] }}</h3><p class="person-org">{{ person['organization'] or 'Community member' }}</p><p class="person-email">{{ person['email'] }}</p>{% if g.user['role'] != 'admin' %}<a class="btn primary full" href="{{ url_for('messages', other_id=person['id']) }}">Message {{ 'donor' if person['role']=='donor' else 'partner' }} ↗</a>{% else %}<span class="role-pill">Directory profile</span>{% endif %}</article>{% else %}<div class="empty-state">No community members to show yet.</div>{% endfor %}
+</section>
+{% if g.user['role']!='admin' %}<div class="safety-note">Demo accounts are fictional examples for project demonstration. Contact details are sample data, not real people.</div>{% endif %}
+{% endblock %}

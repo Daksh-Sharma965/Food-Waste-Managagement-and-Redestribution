@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FoodSave{% endblock %} | FoodSave</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">f</span> food<span>save</span></a>
+  <nav>
+    <a href="{{ url_for('index') }}">Home</a>
+    {% if g.user %}
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      {% if g.user['role']=='admin' or g.user['role'] in ['donor','ngo'] %}<a href="{{ url_for('directory') }}">Community</a>{% endif %}
+      {% if g.user['role'] in ['donor','ngo'] %}<a href="{{ url_for('messages') }}">Messages</a>{% endif %}
+      <span class="nav-user">{{ g.user['name'] }}</span>
+      <a class="nav-cta" href="{{ url_for('logout') }}">Log out</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Log in</a>
+      <a class="nav-cta" href="{{ url_for('register') }}">Join FoodSave</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrap">{% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}</div>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer><div class="footer-inner"><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">f</span> food<span>save</span></a><p>Share more. Waste less. Feed hope.</p><small>Academic prototype · Food Waste Reporting & Donation System</small></div></footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
