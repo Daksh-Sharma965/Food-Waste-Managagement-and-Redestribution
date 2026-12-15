@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="auth-layout"><div class="auth-aside"><div class="eyebrow">WELCOME BACK</div><h1>Good to see<br><em>you again.</em></h1><p>Pick up where you left off and keep good food moving to good places.</p><div class="auth-quote">“The smallest act of kindness is worth more than the grandest intention.”</div></div>
+<div class="auth-card"><div class="eyebrow">YOUR FOODSave ACCOUNT</div><h2>Log in</h2><p class="muted">Enter your details to continue.</p><form method="post" class="form-stack"><label>Email address<input type="email" name="email" placeholder="you@example.com" required></label><label>Password<input type="password" name="password" placeholder="Your password" required></label><button class="btn primary full" type="submit">Log in <span>↗</span></button></form><p class="form-bottom">New to FoodSave? <a href="{{ url_for('register') }}">Create an account</a></p><div class="demo-hint"><b>Local demo admin</b><br>admin@foodsave.local · Admin@123</div></div></section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="auth-layout"><div class="auth-aside"><div class="eyebrow">BE PART OF THE CHANGE</div><h1>Let's make<br><em>food matter.</em></h1><p>Whether you have food to share or people to support, there is a place for you here.</p><div class="auth-quote">Every rescued meal is a step toward a more thoughtful community.</div></div>
+<div class="auth-card"><div class="eyebrow">GET STARTED</div><h2>Create account</h2><p class="muted">Join as a donor or an NGO / volunteer.</p><form method="post" class="form-stack">
+<label>Full name<input name="name" placeholder="Your name" required maxlength="80"></label>
+<label>Email address<input type="email" name="email" placeholder="you@example.com" required></label>
+<label>Password<input type="password" name="password" placeholder="At least 8 characters" minlength="8" required></label>
+<label>I want to join as<select name="role" id="role" required><option value="donor">Food donor</option><option value="ngo">NGO / Volunteer</option></select></label>
+<label id="organization-field">Organization name <span class="optional">(optional)</span><input name="organization" placeholder="Restaurant, NGO or group"></label>
+<button class="btn primary full" type="submit">Create account <span>↗</span></button></form><p class="form-bottom">Already registered? <a href="{{ url_for('login') }}">Log in</a></p></div></section>
+{% endblock %}

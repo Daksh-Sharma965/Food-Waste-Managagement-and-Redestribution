@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}List surplus food{% endblock %}
+{% block content %}
+<section class="form-page"><a class="back-link" href="{{ url_for('dashboard') }}">← Back to dashboard</a><div class="eyebrow">MAKE A DONATION</div><h1>List surplus <em>food.</em></h1><p class="muted">Share accurate details so an NGO can decide whether it can collect your donation.</p>
+<form method="post" class="panel food-form">
+<div class="form-grid"><label>Food name / type<input name="food_type" placeholder="e.g. Fresh vegetable pulao" required maxlength="100"></label><label>Quantity<input type="number" name="quantity" min="0.1" step="0.1" placeholder="e.g. 20" required></label><label>Unit<select name="unit"><option>servings</option><option>kg</option><option>packets</option><option>boxes</option><option>litres</option></select></label><label>Pickup location<input name="location" placeholder="Area, street or landmark" required maxlength="200"></label>
+<label>Prepared date & time<input type="datetime-local" name="prepared_time" required></label><label>Use by / expiry date & time<input type="datetime-local" name="expiry_time" required></label><label class="full-span">Description / handling details<textarea name="description" rows="4" placeholder="Mention ingredients, storage, packaging or other useful details."></textarea></label></div>
+<div class="safety-box">Please list only food that you believe is suitable for donation. The donor and receiving organization are responsible for assessing food safety, handling and suitability.</div><button class="btn primary" type="submit">Publish food listing ↗</button></form></section>
+{% endblock %}
